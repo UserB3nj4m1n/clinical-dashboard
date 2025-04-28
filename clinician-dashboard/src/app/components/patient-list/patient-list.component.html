@@ -1,0 +1,13 @@
+<div *ngIf="isLoading" class="spinner-container">
+  <mat-spinner></mat-spinner>
+</div>
+
+<div *ngIf="!isLoading">
+  <mat-list>
+    <mat-list-item *ngFor="let patient of patients" [routerLink]="['/patient', patient.id]">
+      <mat-icon matListIcon>person</mat-icon>
+      <h3 matLine>{{ patient.name?.[0]?.given?.[0] || 'Unknown' }} {{ patient.name?.[0]?.family }}</h3>
+      <p matLine>Gender: {{ patient.gender }} | Birth Date: {{ patient.birthDate }}</p>
+    </mat-list-item>
+  </mat-list>
+</div>
