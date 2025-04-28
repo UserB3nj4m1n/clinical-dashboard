@@ -1,0 +1,18 @@
+.card {
+    width: 250px;
+}
+
+.card-image {
+    background-image: url('https://thaka.bing.com/th/id/OIP.Gw2eSevpgBGisBBrExyBiAHaHa?w=512&h=512&rs=1&pid=ImgDetMain');
+    background-size: cover;
+}
+
+.card-content {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.right {
+    position: absolute;
+    right: 10px;
+}

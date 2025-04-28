@@ -1,4 +1,68 @@
 /* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@include mat.core();
+
+$m2-siemens-orange-palette: (
+  50: #EC6602,
+  100: #EC6602,
+  200: #EC6602,
+  300: #EC6602,
+  400: #EC6602,
+  500: #EC6602,
+  600: #EC6602,
+  700: #EC6602,
+  800: #EC6602,
+  900: #EC6602,
+  contrast: (
+    50: #000,
+    100: #000,
+    200: #000,
+    300: #fff,
+    400: #fff,
+    500: #fff,
+    600: #fff,
+    700: #fff,
+    800: #fff,
+    900: #fff,
+  ),
+);
+
+$m2-siemens-teal-palette: (
+  50: #009999,
+  100: #009999,
+  200: #009999,
+  300: #009999,
+  400: #009999,
+  500: #009999,
+  600: #009999,
+  700: #009999,
+  800: #009999,
+  900: #009999,
+  contrast: (
+    50: #000,
+    100: #000,
+    200: #000,
+    300: #fff,
+    400: #fff,
+    500: #fff,
+    600: #fff,
+    700: #fff,
+    800: #fff,
+    900: #fff,
+  ),
+);
+
+$my-primary: mat.m2-define-palette($m2-siemens-orange-palette, 500);
+$my-accent: mat.m2-define-palette($m2-siemens-teal-palette, 500);
+
+$my-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $my-primary,
+    accent: $my-accent
+  )
+));
+
+@include mat.all-component-themes($my-theme);
 
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; background-color: #cecaca; }
