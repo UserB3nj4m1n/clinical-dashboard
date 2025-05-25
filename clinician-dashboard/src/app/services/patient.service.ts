@@ -7,8 +7,8 @@ import { Patient } from '../models/patient.model';
   providedIn: 'root'
 })
 export class PatientService {
-  private patientsUrl = 'https://run.mocky.io/v3/390abf50-c369-428f-8c23-77fd0867a5f2';
-  private conditionsUrl = 'https://run.mocky.io/v3/fcb372c4-de7e-4641-9829-0f090618fe89';
+  private patientsUrl = 'https://run.mocky.io/v3/5213ebe8-bec6-42cf-9bae-651e1b7b9714';
+  private conditionsUrl = 'https://run.mocky.io/v3/e86aaa8c-8de7-4b20-b1b5-3f99131b1e1c';
 
   constructor(private http: HttpClient) {}
 

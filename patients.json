@@ -1,0 +1,579 @@
+{
+  "resourceType": "Bundle",
+  "id": "12345678",
+  "type": "searchset",
+  "total": 20,
+  "entry": [
+    {
+      "fullUrl": "https://hapi.fhir.org/baseR4/Patient/1",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "1",
+        "name": [
+          {
+            "use": "official",
+            "family": "Smith",
+            "given": [
+              "John",
+              "A."
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1980-07-22",
+        "address": [
+          {
+            "line": [
+              "123 Main St"
+            ],
+            "city": "Springfield",
+            "state": "IL",
+            "postalCode": "62701",
+            "country": "USA"
+          }
+        ],
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "C",
+                    "display": "Emergency Contact"
+                  }
+                ]
+              }
+            ],
+            "name": {
+              "family": "Doe",
+              "given": [
+                "Jane"
+              ]
+            },
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+1-555-1234"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://hapi.fhir.org/baseR4/Patient/2",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "2",
+        "name": [
+          {
+            "use": "official",
+            "family": "Johnson",
+            "given": [
+              "Emily",
+              "R."
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1992-03-14",
+        "address": [
+          {
+            "line": [
+              "456 Elm St"
+            ],
+            "city": "Chicago",
+            "state": "IL",
+            "postalCode": "60601",
+            "country": "USA"
+          }
+        ],
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "C",
+                    "display": "Emergency Contact"
+                  }
+                ]
+              }
+            ],
+            "name": {
+              "family": "Taylor",
+              "given": [
+                "Sarah"
+              ]
+            },
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+1-555-5678"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://hapi.fhir.org/baseR4/Patient/3",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "3",
+        "name": [
+          {
+            "use": "official",
+            "family": "Williams",
+            "given": [
+              "Michael",
+              "B."
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1985-11-04",
+        "address": [
+          {
+            "line": [
+              "789 Oak St"
+            ],
+            "city": "Los Angeles",
+            "state": "CA",
+            "postalCode": "90001",
+            "country": "USA"
+          }
+        ],
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "C",
+                    "display": "Emergency Contact"
+                  }
+                ]
+              }
+            ],
+            "name": {
+              "family": "Miller",
+              "given": [
+                "David"
+              ]
+            },
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+1-555-9876"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://hapi.fhir.org/baseR4/Patient/4",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "4",
+        "name": [
+          {
+            "use": "official",
+            "family": "Brown",
+            "given": [
+              "Jessica",
+              "M."
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2001-09-11",
+        "address": [
+          {
+            "line": [
+              "321 Pine St"
+            ],
+            "city": "New York",
+            "state": "NY",
+            "postalCode": "10001",
+            "country": "USA"
+          }
+        ],
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "C",
+                    "display": "Emergency Contact"
+                  }
+                ]
+              }
+            ],
+            "name": {
+              "family": "Wilson",
+              "given": [
+                "Emily"
+              ]
+            },
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+1-555-5432"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://hapi.fhir.org/baseR4/Patient/5",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "5",
+        "name": [
+          {
+            "use": "official",
+            "family": "Jones",
+            "given": [
+              "Oliver",
+              "C."
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1998-12-05",
+        "address": [
+          {
+            "line": [
+              "654 Birch St"
+            ],
+            "city": "Miami",
+            "state": "FL",
+            "postalCode": "33101",
+            "country": "USA"
+          }
+        ],
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "C",
+                    "display": "Emergency Contact"
+                  }
+                ]
+              }
+            ],
+            "name": {
+              "family": "Davis",
+              "given": [
+                "Jack"
+              ]
+            },
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+1-555-6789"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://hapi.fhir.org/baseR4/Patient/6",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "6",
+        "name": [
+          {
+            "use": "official",
+            "family": "Garcia",
+            "given": [
+              "Carlos",
+              "J."
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1975-04-10",
+        "address": [
+          {
+            "line": [
+              "555 Cedar St"
+            ],
+            "city": "Dallas",
+            "state": "TX",
+            "postalCode": "75201",
+            "country": "USA"
+          }
+        ],
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "C",
+                    "display": "Emergency Contact"
+                  }
+                ]
+              }
+            ],
+            "name": {
+              "family": "Lopez",
+              "given": [
+                "Marta"
+              ]
+            },
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+1-555-4321"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://hapi.fhir.org/baseR4/Patient/7",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "7",
+        "name": [
+          {
+            "use": "official",
+            "family": "Martinez",
+            "given": [
+              "Luisa",
+              "S."
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1990-02-25",
+        "address": [
+          {
+            "line": [
+              "789 Maple St"
+            ],
+            "city": "Seattle",
+            "state": "WA",
+            "postalCode": "98101",
+            "country": "USA"
+          }
+        ],
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "C",
+                    "display": "Emergency Contact"
+                  }
+                ]
+              }
+            ],
+            "name": {
+              "family": "Perez",
+              "given": [
+                "Ana"
+              ]
+            },
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+1-555-8765"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://hapi.fhir.org/baseR4/Patient/8",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "8",
+        "name": [
+          {
+            "use": "official",
+            "family": "Hernandez",
+            "given": [
+              "Jorge",
+              "F."
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1982-12-03",
+        "address": [
+          {
+            "line": [
+              "222 Oak St"
+            ],
+            "city": "San Francisco",
+            "state": "CA",
+            "postalCode": "94101",
+            "country": "USA"
+          }
+        ],
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "C",
+                    "display": "Emergency Contact"
+                  }
+                ]
+              }
+            ],
+            "name": {
+              "family": "Rodriguez",
+              "given": [
+                "Carlos"
+              ]
+            },
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+1-555-9877"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://hapi.fhir.org/baseR4/Patient/9",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "9",
+        "name": [
+          {
+            "use": "official",
+            "family": "Gonzalez",
+            "given": [
+              "Isabella",
+              "M."
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1995-07-15",
+        "address": [
+          {
+            "line": [
+              "567 Birch St"
+            ],
+            "city": "Austin",
+            "state": "TX",
+            "postalCode": "73301",
+            "country": "USA"
+          }
+        ],
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "C",
+                    "display": "Emergency Contact"
+                  }
+                ]
+              }
+            ],
+            "name": {
+              "family": "Martinez",
+              "given": [
+                "Sandra"
+              ]
+            },
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+1-555-5431"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://hapi.fhir.org/baseR4/Patient/11",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "10",
+        "name": [
+          {
+            "use": "official",
+            "family": "Taylor",
+            "given": [
+              "Ava",
+              "L."
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1993-08-30",
+        "address": [
+          {
+            "line": [
+              "1010 Redwood Ave"
+            ],
+            "city": "San Jose",
+            "state": "CA",
+            "postalCode": "95101",
+            "country": "USA"
+          }
+        ],
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "C",
+                    "display": "Emergency Contact"
+                  }
+                ]
+              }
+            ],
+            "name": {
+              "family": "Taylor",
+              "given": [
+                "Olivia"
+              ]
+            },
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+1-408-555-2345",
+                "use": "mobile"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
