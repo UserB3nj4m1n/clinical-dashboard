@@ -8,4 +8,4 @@ export const routes: Routes = [
     { path: 'patients', component: PatientListComponent },
     { path: 'pie', component: PieComponent },
     { path: 'patient/:id', component: PatientDetailComponent },
-    { path: '**', redirectTo: 'patients' },
+    { path: '**', redirectTo: 'patients' },]
