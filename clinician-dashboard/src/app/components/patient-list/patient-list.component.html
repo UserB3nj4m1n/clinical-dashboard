@@ -23,7 +23,12 @@
       <mat-divider></mat-divider>
 
       <mat-card-actions>
-        <button mat-raised-button class="right" color="accent">
+        <button
+          mat-raised-button
+          class="right"
+          color="accent"
+          [routerLink]="['/patient', patient.id]"
+        >
           View Details [Excercise 2]
         </button>
       </mat-card-actions>
