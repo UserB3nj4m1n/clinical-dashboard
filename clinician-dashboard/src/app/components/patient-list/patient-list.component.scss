@@ -1,5 +1,7 @@
 .card {
     width: 250px;
+    height: 100%;
+
 }
 
 .card-image {
@@ -10,6 +12,7 @@
 .card-content {
     padding-top: 30px;
     padding-bottom: 30px;
+      overflow: auto;
 }
 
 .right {

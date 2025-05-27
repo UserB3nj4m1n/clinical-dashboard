@@ -1,14 +1,12 @@
 import { Injectable } from '@angular/core';
-import { Condition } from '../models/condition';
-import { HttpBackend, HttpClient } from '@angular/common/http';
-import { PatientService } from './patient.service';
+import {HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ConditionService {
-  constructor(private http: HttpClient, private patientService:PatientService){}
+  constructor(private http: HttpClient){}
   getNameOfActiveConditionByPatientId(patientId: string): Observable<string | null> {
   return this.http.get<any>('https://run.mocky.io/v3/e86aaa8c-8de7-4b20-b1b5-3f99131b1e1c').pipe(
     map((data) => {
