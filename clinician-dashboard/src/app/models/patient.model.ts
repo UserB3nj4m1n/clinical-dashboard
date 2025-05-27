@@ -1,10 +1,10 @@
 export interface Patient {
-    id: string;
-    name?: {
-      family: string;
-      given: string[];
-    };
-    gender?: string;
-    birthDate?: string;
-    condition?: string;
-  }
+  id: string;
+  name?: {
+    family: string;
+    given: string[];
+  };
+  gender?: string;
+  birthDate?: string;
+  condition?: string;
+}

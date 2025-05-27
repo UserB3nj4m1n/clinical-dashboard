@@ -3,26 +3,29 @@
     <mat-card class="card" appearance="raised">
       <mat-card-header>
         <div mat-card-avatar class="card-image"></div>
-        <mat-card-title>{{ patient.name.given.join(' ') }} {{ patient.name.family }}</mat-card-title>
+        <mat-card-title
+          >{{ patient.name.given.join(" ") }}
+          {{ patient.name.family }}</mat-card-title
+        >
         <mat-card-subtitle>Patient Card</mat-card-subtitle>
       </mat-card-header>
 
       <mat-divider></mat-divider>
 
       <mat-card-content class="card-content">
-
         <p><strong>Patient ID:</strong> {{ patient.id }}</p>
         <p><strong>Date of Birth:</strong> {{ patient.birthDate }}</p>
         <p><strong>Gender:</strong> {{ patient.gender }}</p>
-        
-        <p><strong>Condition:</strong> {{ patient.condition }}</p>
 
+        <p><strong>Condition:</strong> {{ patient.condition }}</p>
       </mat-card-content>
 
       <mat-divider></mat-divider>
 
       <mat-card-actions>
-        <button mat-raised-button class="right" color="accent">View Details [Excercise 2]</button>
+        <button mat-raised-button class="right" color="accent">
+          View Details [Excercise 2]
+        </button>
       </mat-card-actions>
     </mat-card>
   </mat-grid-tile>
