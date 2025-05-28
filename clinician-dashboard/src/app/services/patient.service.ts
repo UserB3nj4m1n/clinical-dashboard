@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { Patient } from '../models/patient.model';
+import { ConditionService } from './condition.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ export class PatientService {
   private patientsUrl = 'https://run.mocky.io/v3/5213ebe8-bec6-42cf-9bae-651e1b7b9714';
   private conditionsUrl = 'https://run.mocky.io/v3/e86aaa8c-8de7-4b20-b1b5-3f99131b1e1c';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private conditionService: ConditionService) {}
 
   getPatients(): Observable<Patient[]> {
     return this.http.get<any>(`${this.patientsUrl}`).pipe(
@@ -30,7 +31,7 @@ export class PatientService {
         },
         gender: resource?.gender || 'Unknown',
         birthDate: resource?.birthDate || 'Unknown',
-        condition: '[Excercise 1]',
+        condition: this.conditionService.getNameOfActiveConditionByPatientId(resource?.id),
       };
     });
   }
