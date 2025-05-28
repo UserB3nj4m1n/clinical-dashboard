@@ -38,15 +38,25 @@ export class PatientListComponent implements OnInit {
     private conditionService: ConditionService
   ) {}
 
-  ngOnInit(): void {
-   this.patientService.getPatients().subscribe({
-    next: (patients) =>{
-      this.patients = patients;
-    },
-    error: (error) =>{
-      console.log(error);
-    },
-
-    })
-   }
+ngOnInit(): void {
+    this.patientService.getPatients().subscribe({
+      next: (patients) => {
+        this.patients = patients;
+        
+        const conditionRequests = this.patients.map((patient) => 
+          this.conditionService.getNameOfActiveConditionByPatientId(patient.id)
+        );
+        forkJoin(conditionRequests).subscribe({
+          next: (conditions) => {
+            conditions.forEach((condition, index) => {
+              this.patients[index].condition = condition || 'No active condition';
+            });
+          },
+        });
+      },
+      error: (error) => {
+        console.log(error);
+      },
+    });
   }
+}
