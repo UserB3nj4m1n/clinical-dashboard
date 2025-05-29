@@ -1,22 +1,38 @@
 <div class="patient-detail">
   <div class="patient-name">
-    <p class="patient-name-text">Michael B. Williams</p>
+    <p class="patient-name-text">
+      {{ patient?.name?.given?.join(" ") }} {{ patient?.name?.family }}
+    </p>
   </div>
-  <div class="patient-card">
+  <div class="patient-card patient-card-flex">
     <div class="patient-info">
       <h2 class="info-title">Patient Information</h2>
       <div>
-        <p><strong>Patient ID:</strong> 3</p>
-        <p><strong>Date of Birth:</strong> 1990-01-01</p>
-        <p><strong>Gender:</strong> Male</p>
+        <p><strong>Patient ID:</strong> {{ patient?.id }}</p>
+        <p><strong>Date of Birth:</strong> {{ patient?.birthDate }}</p>
+        <p><strong>Gender:</strong> {{ patient?.gender }}</p>
       </div>
     </div>
     <div class="patient-condition">
       <h2 class="info-title">Condition History</h2>
       <div>
-        <p><strong>Condition:</strong> Hypertension</p>
-        <p><strong>Last Visit:</strong> 2023-01-15</p>
-        <p><strong>Notes:</strong> Patient is responding well to treatment.</p>
+        <ng-container *ngIf="patientConditions.length > 0; else noCondition">
+          <ul>
+            <li *ngFor="let cond of patientConditions">
+              <strong>Condition:</strong>
+              {{ cond.code.coding[0]?.display || cond.code.text }}
+              <span *ngIf="cond.onsetDateTime"
+                >| Onset: {{ cond.onsetDateTime }}</span
+              >
+              <span *ngIf="cond.clinicalStatus?.coding[0]?.display"
+                >| Status: {{ cond.clinicalStatus.coding[0].display }}</span
+              >
+            </li>
+          </ul>
+        </ng-container>
+        <ng-template #noCondition>
+          <p>No active condition</p>
+        </ng-template>
       </div>
     </div>
   </div>

@@ -17,7 +17,10 @@
         <p><strong>Date of Birth:</strong> {{ patient.birthDate }}</p>
         <p><strong>Gender:</strong> {{ patient.gender }}</p>
 
-        <p><strong>Condition:</strong> {{ (patient.condition| async) || 'No active condition'}}</p>
+        <p>
+          <strong>Condition:</strong>
+          {{ (patient.condition | async) || "No active condition" }}
+        </p>
       </mat-card-content>
 
       <mat-divider></mat-divider>
@@ -28,6 +31,7 @@
           class="right"
           color="accent"
           [routerLink]="['/patient', patient.id]"
+          (click)="selectPatient(patient)"
         >
           View Details [Excercise 2]
         </button>
