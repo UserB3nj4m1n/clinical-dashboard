@@ -1,39 +1,57 @@
-<div class="patient-detail">
-  <div class="patient-name">
-    <p class="patient-name-text">
-      {{ patient?.name?.given?.join(" ") }} {{ patient?.name?.family }}
-    </p>
-  </div>
-  <div class="patient-card patient-card-flex">
-    <div class="patient-info">
-      <h2 class="info-title">Patient Information</h2>
-      <div>
-        <p><strong>Patient ID:</strong> {{ patient?.id }}</p>
-        <p><strong>Date of Birth:</strong> {{ patient?.birthDate }}</p>
-        <p><strong>Gender:</strong> {{ patient?.gender }}</p>
+<mat-card>
+  <mat-card-title class="patient-title">
+    {{ patient?.name?.given?.join(" ") }} {{ patient?.name?.family }}
+  </mat-card-title>
+  <mat-card-content>
+    <div class="patient-detail-flex">
+      <div class="patient-info-col">
+        <h3>Patient Information</h3>
+        <mat-list>
+          <mat-list-item>
+            <mat-icon matListIcon>badge</mat-icon>
+            <strong>Patient ID:</strong>&nbsp;{{ patient?.id }}
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListIcon>cake</mat-icon>
+            <strong>Date of Birth:</strong>&nbsp;{{ patient?.birthDate }}
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListIcon>wc</mat-icon>
+            <strong>Gender:</strong>&nbsp;{{ patient?.gender }}
+          </mat-list-item>
+        </mat-list>
       </div>
-    </div>
-    <div class="patient-condition">
-      <h2 class="info-title">Condition History</h2>
-      <div>
+      <div class="condition-history-col">
+        <h3>Condition History</h3>
         <ng-container *ngIf="patientConditions.length > 0; else noCondition">
-          <ul>
-            <li *ngFor="let cond of patientConditions">
-              <strong>Condition:</strong>
-              {{ cond.code.coding[0]?.display || cond.code.text }}
-              <span *ngIf="cond.onsetDateTime"
-                >| Onset: {{ cond.onsetDateTime }}</span
-              >
-              <span *ngIf="cond.clinicalStatus?.coding[0]?.display"
-                >| Status: {{ cond.clinicalStatus.coding[0].display }}</span
-              >
-            </li>
-          </ul>
+          <mat-list>
+            <mat-list-item *ngFor="let cond of patientConditions">
+              <div class="condition-row">
+                <div class="condition-main">
+                  <mat-icon matListIcon>healing</mat-icon>
+                  <strong>Condition:</strong>
+                  {{ cond.code.coding[0]?.display || cond.code.text }}
+                </div>
+                <div class="condition-chips">
+                  <mat-chip *ngIf="cond.onsetDateTime" color="primary" selected>
+                    Date: {{ cond.onsetDateTime }}
+                  </mat-chip>
+                  <mat-chip
+                    *ngIf="cond.clinicalStatus?.coding[0]?.display"
+                    color="accent"
+                    selected
+                  >
+                    Status: {{ cond.clinicalStatus.coding[0].display }}
+                  </mat-chip>
+                </div>
+              </div>
+            </mat-list-item>
+          </mat-list>
         </ng-container>
         <ng-template #noCondition>
           <p>No active condition</p>
         </ng-template>
       </div>
     </div>
-  </div>
-</div>
+  </mat-card-content>
+</mat-card>
