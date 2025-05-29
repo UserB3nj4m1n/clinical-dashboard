@@ -1,3 +1,5 @@
+import { Observable } from "rxjs";
+
 export interface Patient {
   id: string;
   name?: {
@@ -6,5 +8,5 @@ export interface Patient {
   };
   gender?: string;
   birthDate?: string;
-  condition?: string;
+  condition?: Observable<string | null>;
 }

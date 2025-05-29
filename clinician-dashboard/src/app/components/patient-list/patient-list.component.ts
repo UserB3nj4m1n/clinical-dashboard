@@ -12,7 +12,7 @@ import { PatientService } from '../../services/patient.service';
 
 import { ConditionService } from '../../services/condition.service';
 import { Patient } from '../../models/patient.model'; // Adjust path if needed
-import { forkJoin } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
 
 @Component({
   selector: 'app-patient-list',
@@ -38,25 +38,25 @@ export class PatientListComponent implements OnInit {
     private conditionService: ConditionService
   ) {}
 
-  ngOnInit(): void {
+ngOnInit(): void {
     this.patientService.getPatients().subscribe({
       next: (patients) => {
         this.patients = patients;
         
-        const conditionRequests = this.patients.map((patient, index) => 
+        const conditionRequests = this.patients.map((patient) => 
           this.conditionService.getNameOfActiveConditionByPatientId(patient.id)
         );
-
         forkJoin(conditionRequests).subscribe({
           next: (conditions) => {
             conditions.forEach((condition, index) => {
-              this.patients[index].condition = condition || 'No active condition';
+              this.patients[index].condition = of( condition || 'No active condition');
             });
           },
         });
       },
+      error: (error) => {
+        console.log(error);
+      },
     });
   }
-
-
 }
