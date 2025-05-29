@@ -1,42 +1,39 @@
-.patient-detail {
-  gap: 20px;
-  margin: 10px;
-}
-.patient-info {
-  background-color: #ffffff;
-  padding: 20px;
-  border-radius: 8px;
-  width: 30%;
+.patient-title {
+  text-align: center;
+  font-size: 2.2rem;
+  padding: 24px 0;
 }
 
-.patient-condition {
-  background-color: #ffffff;
-  padding: 20px;
-  border-radius: 8px;
-  width: 70%;
-}
-
-.info-title {
-  margin-top: 5px;
-}
-.patient-name {
-  background-color: #ffffff;
-  padding: 10px;
-  margin-bottom: 20px;
-  border-radius: 8px;
-  justify-content: center;
+.patient-detail-flex {
   display: flex;
-}
-
-.patient-card {
   width: 100%;
-  height: 100%;
-  display: flex;
-  gap: 20px;
+  box-sizing: border-box;
+  align-items: stretch;
+  gap: 32px;
 }
 
-.patient-name-text {
-  font-size: 24px;
-  font-weight: bold;
-  color: #333333;
+.patient-info-col {
+  width: 40%;
+}
+
+.condition-history-col {
+  width: 60%;
+}
+
+.condition-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.condition-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.condition-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
