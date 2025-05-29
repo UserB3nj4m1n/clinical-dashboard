@@ -37,9 +37,7 @@ export class PatientService {
         },
         gender: resource?.gender || 'Unknown',
         birthDate: resource?.birthDate || 'Unknown',
-        condition: this.conditionService.getNameOfActiveConditionByPatientId(
-          resource?.id
-        ),
+        condition: '',
       };
     });
   }
