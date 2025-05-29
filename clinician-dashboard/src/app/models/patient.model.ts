@@ -8,5 +8,5 @@ export interface Patient {
   };
   gender?: string;
   birthDate?: string;
-  condition?: Observable<string | null>;
+  condition?: string;
 }
