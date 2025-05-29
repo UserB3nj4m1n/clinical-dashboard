@@ -12,7 +12,7 @@ import { PatientService } from '../../services/patient.service';
 
 import { ConditionService } from '../../services/condition.service';
 import { Patient } from '../../models/patient.model'; // Adjust path if needed
-import { forkJoin } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
 
 @Component({
   selector: 'app-patient-list',
@@ -49,7 +49,7 @@ ngOnInit(): void {
         forkJoin(conditionRequests).subscribe({
           next: (conditions) => {
             conditions.forEach((condition, index) => {
-              this.patients[index].condition = condition || 'No active condition';
+              this.patients[index].condition = of( condition || 'No active condition');
             });
           },
         });
