@@ -1,4 +1,4 @@
-<mat-grid-list cols="5" rowHeight="1:1.15">
+<mat-grid-list [cols]="cols" rowHeight="1:1.2" gutterSize="16px">
   <mat-grid-tile *ngFor="let patient of patients">
     <mat-card class="card" appearance="raised">
       <mat-card-header>
@@ -16,7 +16,6 @@
         <p><strong>Patient ID:</strong> {{ patient.id }}</p>
         <p><strong>Date of Birth:</strong> {{ patient.birthDate }}</p>
         <p><strong>Gender:</strong> {{ patient.gender }}</p>
-
         <p><strong>Condition:</strong> {{ patient.condition || 'No active condition'}}</p>
       </mat-card-content>
 
