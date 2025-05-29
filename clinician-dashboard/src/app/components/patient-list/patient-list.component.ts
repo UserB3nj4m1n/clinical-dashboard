@@ -57,4 +57,8 @@ ngOnInit(): void {
       this.patients = patients;
     });
   }
+
+   selectPatient(patient: any) {
+    this.patientService.setSelectedPatient(patient);
+  }
   }
