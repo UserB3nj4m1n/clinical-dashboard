@@ -6,6 +6,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatChipsModule } from '@angular/material/chips';
+import {MatStepperModule} from '@angular/material/stepper';
 
 @Component({
   selector: 'app-patient-detail',
@@ -17,6 +18,7 @@ import { MatChipsModule } from '@angular/material/chips';
     MatIconModule,
     MatDividerModule,
     MatChipsModule,
+    MatStepperModule,
   ],
   templateUrl: './patient-detail.component.html',
   styleUrl: './patient-detail.component.scss',

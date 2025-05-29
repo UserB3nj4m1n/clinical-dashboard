@@ -13,7 +13,7 @@
           </mat-list-item>
           <mat-list-item>
             <mat-icon matListIcon>cake</mat-icon>
-            <strong>Date of Birth:</strong>&nbsp;{{ patient?.birthDate }}
+            <strong>Date of Birth:</strong>&nbsp;{{ patient?.birthDate | date:'mediumDate' }}
           </mat-list-item>
           <mat-list-item>
             <mat-icon matListIcon>wc</mat-icon>
@@ -21,31 +21,32 @@
           </mat-list-item>
         </mat-list>
       </div>
+
       <div class="condition-history-col">
         <h3>Condition History</h3>
         <ng-container *ngIf="patientConditions.length > 0; else noCondition">
           <mat-list>
-            <mat-list-item *ngFor="let cond of patientConditions">
-              <div class="condition-row">
-                <div class="condition-main">
-                  <mat-icon matListIcon>healing</mat-icon>
-                  <strong>Condition:</strong>
-                  {{ cond.code.coding[0]?.display || cond.code.text }}
-                </div>
-                <div class="condition-chips">
-                  <mat-chip *ngIf="cond.onsetDateTime" color="primary" selected>
-                    Date: {{ cond.onsetDateTime }}
-                  </mat-chip>
-                  <mat-chip
-                    *ngIf="cond.clinicalStatus?.coding[0]?.display"
-                    color="accent"
-                    selected
-                  >
-                    Status: {{ cond.clinicalStatus.coding[0].display }}
-                  </mat-chip>
-                </div>
-              </div>
-            </mat-list-item>
+            <mat-stepper orientation="vertical">
+              <mat-step *ngFor="let cond of patientConditions">
+                <ng-template matStepLabel>
+                  <div class="step-label-content">
+                    <mat-icon matListIcon>healing</mat-icon>
+                    <strong>Condition:</strong>
+                    {{ cond.code.coding[0]?.display || cond.code.text }}
+                    <mat-chip *ngIf="cond.onsetDateTime" color="primary" selected>
+                      Date: {{ cond.onsetDateTime | date:'mediumDate' }}
+                    </mat-chip>
+                    <mat-chip
+                      *ngIf="cond.clinicalStatus?.coding[0]?.display"
+                      color="accent"
+                      selected
+                    >
+                      Status: {{ cond.clinicalStatus.coding[0].display }}
+                    </mat-chip>
+                  </div>
+                </ng-template>
+              </mat-step>
+            </mat-stepper>
           </mat-list>
         </ng-container>
         <ng-template #noCondition>
