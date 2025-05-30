@@ -1,39 +1,146 @@
+// src/app/components/patient-detail/patient-detail.component.scss
+mat-card {
+}
+
 .patient-title {
   text-align: center;
-  font-size: 2.2rem;
-  padding: 24px 0;
+  font-size: 2rem;
+  font-weight: 500;
+  padding: 24px 24px 16px 24px;
+  margin: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+mat-card-content {
+  padding: 24px;
 }
 
 .patient-detail-flex {
   display: flex;
-  width: 100%;
-  box-sizing: border-box;
-  align-items: stretch;
+  flex-wrap: wrap;
   gap: 32px;
 }
 
-.patient-info-col {
-  width: 40%;
+.patient-info-col,
+.condition-history-col {
+  flex: 1 1 40%;
+  min-width: 300px;
+  box-sizing: border-box;
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+}
+
+.patient-info-col mat-list-item {
+  strong {
+    margin-right: 6px;
+  }
+  mat-icon[matListIcon] {
+    color: rgba(0,0,0,0.64);
+  }
 }
 
 .condition-history-col {
-  width: 60%;
+  flex-basis: 55%;
+
+  mat-list {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  mat-stepper {
+  }
 }
 
-.condition-row {
+.step-label-content {
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 0;
+  line-height: 1.5;
+
+  mat-icon[matListIcon] {
+    color: rgba(0,0,0,0.54);
+    flex-shrink: 0;
+  }
+
+  strong {
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+
+  mat-chip {
+    font-size: 0.875em;
+  }
 }
 
-.condition-main {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.condition-history-col > ng-template + p,
+.condition-history-col > p {
+  font-style: italic;
+  color: rgba(0, 0, 0, 0.6);
+  padding: 16px 0;
+  text-align: left;
 }
 
-.condition-chips {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+@media (max-width: 840px) {
+  .patient-detail-flex {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .patient-info-col,
+  .condition-history-col {
+    flex-basis: 100%;
+    min-width: unset;
+  }
+
+  .patient-title {
+    font-size: 1.75rem;
+    padding: 16px 16px 12px 16px;
+  }
+
+  mat-card-content {
+    padding: 16px;
+  }
+
+  .patient-info-col h3,
+  .condition-history-col h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+
+  .step-label-content {
+    gap: 8px;
+    padding: 6px 0;
+
+    mat-chip {
+      font-size: 0.8em;
+    }
+  }
+}
+
+.error-card {
+  margin: 0 0 24px 0;
+  padding: 24px;
+  background-color: #fff3f3;
+  border: 1px solid #ffcdd2;
+
+  mat-card-title {
+    color: #c62828;
+    font-size: 1.25rem;
+    text-align: left;
+    border-bottom: none;
+    padding: 0 0 12px 0;
+  }
+  p {
+    margin-bottom: 16px;
+  }
 }
