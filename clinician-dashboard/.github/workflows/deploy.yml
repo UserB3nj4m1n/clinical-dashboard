@@ -1,0 +1,54 @@
+name: Deploy Siemens Project
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Deploy to Hetzner via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: devops
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            # Pull new image
+            docker pull ghcr.io/userb3nj4m1n/siemens-project:latest
+            # Stop and remove existing container
+            docker stop siemens-app || true
+            docker rm siemens-app || true
+            # Run on port 8082 to avoid conflicting with your portfolio on 8081
+            docker run -d --name siemens-app -p 8082:80 --restart unless-stopped ghcr.io/userb3nj4m1n/siemens-project:latest
