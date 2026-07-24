@@ -8,7 +8,7 @@ import { map, Observable } from 'rxjs';
 export class ConditionService {
   constructor(private http: HttpClient) {}
   getNameOfActiveConditionByPatientId(patientId: string): Observable<string | null> {
-    return this.http.get<any>('https://run.mocky.io/v3/e86aaa8c-8de7-4b20-b1b5-3f99131b1e1c').pipe(
+    return this.http.get<any>('conditions.json').pipe(
       map((data) => {
         const conditions = data.entry.map((entry: any) => entry.resource);
 

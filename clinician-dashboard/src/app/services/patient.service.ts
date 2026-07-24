@@ -8,10 +8,8 @@ import { ConditionService } from './condition.service';
   providedIn: 'root',
 })
 export class PatientService {
-  private patientsUrl =
-    'https://run.mocky.io/v3/5213ebe8-bec6-42cf-9bae-651e1b7b9714';
-  private conditionsUrl =
-    'https://run.mocky.io/v3/e86aaa8c-8de7-4b20-b1b5-3f99131b1e1c';
+  private patientsUrl = 'patients.json';
+  private conditionsUrl = 'conditions.json';
   private selectedPatient: any = null;
 
   constructor(

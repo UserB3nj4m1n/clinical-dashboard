@@ -1,48 +1,46 @@
-# Clinician Dashboard
+# Clinical Dashboard
 
-Vitajte na praxi pre tri najlepsie dvojice!
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![SCSS](https://img.shields.io/badge/SCSS-CC6699?style=for-the-badge&logo=sass&logoColor=white)
 
-Volam sa **Dr. Chuckles McFlu** a potrebujem Vasu pomoc. 
+A professional web application designed for healthcare professionals to efficiently manage and review patient data. This dashboard provides a clear overview of patients and their medical conditions, built with a focus on usability and modern web standards.
 
-Kedze som stale ordinoval, nemal som cas doladit poziadavky na **informacny system pre lekarov** a povodni programatori sa zacali nudit a utiekli pracovat inde.
+## Features
 
-Jedine informacie, ktore mi zanechali su, ze **naprogramovali zakladnu nastenku** prehladu **pacientov**. Vraj to programovali v nejakom **Angulari**. 
+- **Patient Overview:** View a comprehensive list of patients with their basic information.
+- **Condition Tracking:** Instantly see the active medical conditions for each patient.
+- **Detailed Patient View:** Drill down into specific patient profiles to see chronological histories of their medical conditions.
+- **Data Visualization:** Interactive pie charts illustrating the frequency of various medical conditions across the patient population (powered by `ngx-charts`).
+- **Responsive Design:** A clean, accessible interface that works seamlessly across devices.
 
-Nic viac neviem :(
+## Technologies Used
 
-Ale aby som napravil moju chybu, spisal som poziadavky na system, takze Vy sa uz rozhodne nudit nebudete.
+- **Framework:** Angular
+- **Styling:** SCSS, Angular Material
+- **Data Handling:** RxJS, Local JSON Data Simulation
+- **Charting:** ngx-charts
 
----
+## Getting Started
 
-## [Excercise 1]
+To run this project locally, follow these steps:
 
-Ako lekar chcem v policku condition vidiet stav pacienta, ktory mozete ziskat tym, ze otvorite subor "conditions.json".
-Odkaz ale obsahuje vsetky stavy vsetkych pacientov :(
-Ako si s tym poradite?
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/UserB3nj4m1n/clinical-dashboard.git
+   cd clinical-dashboard/clinician-dashboard
+   ```
 
-PS: Ako lekara ma ale zaujima posledny aktivny stav!
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
----
+3. **Run the development server:**
+   ```bash
+   npm run start
+   ```
+   Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
 
-## [Excercise 2]
-
-Ako lekar chcem byt po kliknuti na tlacidlo "View Details" presmerovany na **podstranku pacienta**, kde mozem vidiet viac dat o pacientovi.
-
-Chcem vidiet **prehlad stavov**, ktore pacienti mali **v chronologickom poradi** od najnovsieho po najstarsi.
-
-PS: Chcem tam mat aj tlacidlo spat.
-
----
-
-## [Excercise 3]
-
-Ako lekar chcem ukazat primarovi **kolacovy diagram** stavov pacientov, kde kazdy **stav** (condition) bude ukazovat svoju **pocetnost**.
-
-PS: Byvali programatori mi nechali odkaz na kniznicu, ktoru uz do projektu nainstalovali, ale nikdy nepouzili:
-https://github.com/swimlane/ngx-charts
-
----
-
-## Poznamka:
-
-Ak by vyprsali mocky odkazy, vytvorte si vlastne pouzitim suborov "patients.json" a "conditions.json".
+## Live Demo
+Check out the live deployment of this project: [Live Demo](https://UserB3nj4m1n.github.io/clinical-dashboard/)
