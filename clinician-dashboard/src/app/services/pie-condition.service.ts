@@ -8,7 +8,7 @@ import { map, Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class PieConditionService {
-  private conditionsUrl = 'https://run.mocky.io/v3/e86aaa8c-8de7-4b20-b1b5-3f99131b1e1c';
+  private conditionsUrl = 'conditions.json';
 
   constructor(private http: HttpClient) {}
 
