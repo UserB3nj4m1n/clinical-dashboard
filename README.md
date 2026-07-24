@@ -4,7 +4,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![SCSS](https://img.shields.io/badge/SCSS-CC6699?style=for-the-badge&logo=sass&logoColor=white)
 
-A professional web application designed for healthcare professionals to efficiently manage and review patient data. This dashboard provides a clear overview of patients and their medical conditions, built with a focus on usability and modern web standards.
+A professional web application designed for healthcare professionals to efficiently manage and review patient data. This project was developed as a collaboration between **Siemens Healthineers** and my high school **SPŠKNM**. The dashboard provides a clear overview of patients and their medical conditions, built with a focus on usability and modern web standards.
 
 ## Features
 
